@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "PQC checker: docker compose up --build",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "docker compose up --build",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "PQC checker: docker compose down",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "docker compose down",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

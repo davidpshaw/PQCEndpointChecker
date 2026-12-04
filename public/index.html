@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PQC Endpoint Checker</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>PQC Endpoint Checker</h1>
+    <p class="sub">Checks whether TLS endpoints negotiate the <code>X25519MLKEM768</code> hybrid group (PQC Phase 1).</p>
+  </header>
+  <main>
+    <section class="input">
+      <label for="targets">Endpoints, one per line (<code>host</code>, <code>host:port</code> or <code>https://host</code>). Lines starting with <code>#</code> are ignored. Maximum 100.</label>
+      <textarea id="targets" rows="8" spellcheck="false" placeholder="pq.cloudflareresearch.com&#10;uag.example.internal:443"></textarea>
+      <div class="actions">
+        <button id="run" type="button">Check</button>
+        <button id="csv" type="button" class="secondary" disabled>Download CSV</button>
+        <span id="progress" role="status" aria-live="polite"></span>
+      </div>
+      <p id="notice" class="notice" hidden></p>
+    </section>
+    <p class="note">Results depend on where this app runs. A VPN, proxy or inspection device on the path can drop the larger hybrid ClientHello, so a failure here may not be the endpoint's fault. Certificates are not validated; only key exchange is checked.</p>
+    <table id="results" hidden>
+      <thead><tr><th>Endpoint</th><th>Status</th><th>Hybrid</th><th>X25519</th><th>P-256</th><th>TLS 1.2 P-256</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

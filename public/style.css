@@ -1,0 +1,29 @@
+/* Neutral styling via variables; swap the values for the official Omnissa brand tokens. */
+:root {
+  --bg: #fff; --fg: #1d2330; --muted: #5b6577; --line: #d9dee7; --accent: #0b5fff; --accent-fg: #fff;
+  --pass: #0a7a3d; --warn: #a15c00; --fail: #b3261e; --err: #5b6577;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); }
+header, main { max-width: 64rem; margin: 0 auto; padding: 1rem 1.25rem; }
+h1 { margin: 1rem 0 .25rem; font-size: 1.5rem; }
+.sub, .note { color: var(--muted); }
+textarea { width: 100%; font: .95rem ui-monospace, Menlo, monospace; padding: .6rem; border: 1px solid var(--line); border-radius: 6px; }
+label { display: block; margin-bottom: .4rem; }
+.actions { display: flex; gap: .6rem; align-items: center; margin-top: .6rem; }
+button { font: inherit; padding: .5rem 1rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-fg); cursor: pointer; }
+button.secondary { background: var(--bg); color: var(--accent); }
+button:disabled { opacity: .5; cursor: default; }
+.notice { color: var(--warn); }
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.mono { font-family: ui-monospace, Menlo, monospace; word-break: break-all; }
+.badge { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: .8rem; font-weight: 600; border: 1px solid currentColor; }
+.s-PASS, .c-pass { color: var(--pass); }
+.s-PATH_SUSPECT { color: var(--warn); }
+.s-FAIL_NO_HYBRID, .s-FAIL_NO_CLASSICAL, .c-fail { color: var(--fail); }
+.s-ERROR, .s-INVALID, .s-PENDING, .c-na, .c-timeout, .c-reset, .c-unreachable { color: var(--err); }
+.hint { color: var(--muted); font-size: .9rem; margin-top: .25rem; }
+details summary { cursor: pointer; color: var(--accent); font-size: .9rem; }
+pre { white-space: pre-wrap; background: #f5f7fa; border: 1px solid var(--line); padding: .5rem; border-radius: 6px; font-size: .8rem; max-height: 18rem; overflow: auto; }
